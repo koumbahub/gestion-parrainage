@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('periodes', function (Blueprint $table) {
             $table->id();
-            $table->dateTime('date_debut');
-            $table->dateTime('date_fin');
+            $table->date('date_debut');
+            $table->date('date_fin');
             $table->timestamps();
         });
     }

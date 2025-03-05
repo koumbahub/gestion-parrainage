@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('historique_uploads', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('user_id');
-            $table->dateTime('date_upload');
+            $table->date('date_upload');
             $table->string('fichier_csv');
             $table->string('checksum');
             $table->timestamps();

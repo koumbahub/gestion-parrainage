@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('numero_electeur')->unique();
             $table->string('numero_cin')->unique();
+            $table->string('name');  // Ajout du nom du candidat
+            $table->string('prenom');  // Ajout du prénom du candidat
             $table->date('date_naissance');
             $table->string('lieu_naissance');
             $table->string('telephone')->unique();

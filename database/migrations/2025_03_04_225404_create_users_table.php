@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
 
-            $table->string('nom');
+            $table->string('name');
             $table->string('prenom');
 
             $table->enum('role', ['agent', 'candidat', 'electeur', 'admin'])->default('electeur');
@@ -45,10 +45,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::create('users', function (Blueprint $table) {
-            $table->dropColumn('role');
-        });
-
         Schema::dropIfExists('users');
     }
 };

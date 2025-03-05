@@ -21,7 +21,7 @@ return new class extends Migration
             $table->enum('sexe',['M','F']);
             $table->string('adresse');
             $table->string('bureau_vote');
-            $table->boolean('est_valide')->default(false); // Permet de savoir si c'est validé ou non
+            $table->string('status')->default('en_attente');
             $table->timestamps();
         });
     }
