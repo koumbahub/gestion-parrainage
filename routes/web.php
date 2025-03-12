@@ -90,7 +90,7 @@ Route::get('/', function () {
 
     Route::get('/electeurs/index', [ElecteurController::class, 'index']) ->name('list.electeurs');  //Lister les electeurs 
     Route::get('/electeurs/create', [ElecteurController::class, 'create']);    //Ajouter un nouveau electeur
-    Route::post('/electeurs/store', [parrainageController::class, 'store']);  //Enregistrer electeur
+    Route::post('/electeurs/store', [ElecteurController::class, 'store']);  //Enregistrer electeur
     Route::get('/electeurs/{electeur}/edit', [ElecteurController::class, 'edit']) ->name('electeur.edit');    //Editer un electeur
     Route::put('/electeurs/{electeur}/update', [ElecteurController::class, 'update']);  //Mettre à jour un electeur
     Route::delete('/electeur/{electeur}/destroy', [ElecteurController::class, 'destroy']);//Supprimer un electeur
