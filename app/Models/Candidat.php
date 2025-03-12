@@ -9,11 +9,14 @@ class Candidat extends Model
 {
     use HasFactory;
     //protected $filables=[];
-    protected $guarded=[];
     
     protected $fillable = [
-        'numero_electeur', 'email', 'telephone', 'parti', 'slogan', 'photo', 'couleurs', 'url'
+        'name','prenom','numero_electeur','numero_cin','date_naissance','lieu_naissance', 'email', 'telephone', 'parti', 'slogan', 'photo', 'couleurs', 'url'
     ];
     
-    
+    public function user()
+{
+    return $this->belongsTo(User::class);
+}
+
 }

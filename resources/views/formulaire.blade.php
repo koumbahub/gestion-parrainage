@@ -38,96 +38,194 @@
                         @if($message=Session::get('message'))
                         <span class="alert alert-success" role="alert">{{$message}}</span>
                         @endif
-                        <form action="/candidats/store" method="post"> 
+                        <form action="/candidats/store" method="post" enctype="multipart/form-data" action="{{ route('register') }}"> 
                             @csrf
-                            <div">
-            
+                                <div">
                                     <div class="card mb-4 mt-5">
                                         <div class="card-header">
                                             <i class="fas fa-table me-1"></i>
                                             Créer un nouveau candidat
                                         </div>
+
+                                                @if (session('message'))
+                                                    <div class="alert alert-success">
+                                                        {{ session('message') }}
+                                                    </div>
+                                                @endif
+
+                                                @if ($errors->any())
+                                                    <div class="alert alert-danger">
+                                                        <ul>
+                                                            @foreach ($errors->all() as $error)
+                                                                <li>{{ $error }}</li>
+                                                            @endforeach
+                                                        </ul>
+                                                    </div>
+                                                @endif
+
                                         <div class="card-body">
-                                        <div class="mb-3 row">
-                    <label for="inputUser" class="col-sm-2 col-form-label">Nom</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="input" name="nom" class="form-control" id="inputUser">
-                    </div>
+                                                <div class="mb-3 row">
+                                                    <label for="inputUser" class="col-sm-2 col-form-label">Nom</label>
+                                                    <div class="col-sm-10 mb-3">
+                                                        <input type="text" name="name" class="form-control" id="inputUser" value="{{ old('name') }}" required>
+                                                        @error('name')
+                                                            <div class="text-danger">{{$message }}</div>
+                                                        @enderror
+                                                    </div>
 
-                    <label for="inputUser" class="col-sm-2 col-form-label">Prenom</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="text" name="ninea" class="form-control" id="inputUser">
-                        
-                    </div>
-                    
-                    <label for="inputCandidat" class="col-sm-2 col-form-label">CIN</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="input" name="email" class="form-control" id="inputCandidat">
-                    </div>
+                                                    <label for="inputUser" class="col-sm-2 col-form-label">Prenom</label>
+                                                    <div class="col-sm-10 mb-3">
+                                                        <input type="text" name="prenom" class="form-control" id="inputUser" value="{{ old('prenom') }}" required>
+                                                        @error('prenom')
+                                                            <div class="text-danger">{{$message }}</div>
+                                                        @enderror
+                                                        
+                                                    </div>
+                                                
+                                                    <label for="inputCandidat" class="col-sm-2 col-form-label">CIN</label>
+                                                    <div class="col-sm-10 mb-3">
+                                                        <input type="text" name="numero_cin" class="form-control" id="inputCandidat" value="{{ old('numero_cin') }}" required>
+                                                    </div>
 
-                    <label for="inputCandidat" class="col-sm-2 col-form-label">Numéro élécteur</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="input" name="email" class="form-control" id="inputCandidat">
-                    </div>
+                                                    <label for="inputCandidat" class="col-sm-2 col-form-label">Numéro élécteur</label>
+                                                    <div class="col-sm-10 mb-3">
+                                                        <input type="text" name="numero_electeur" class="form-control" id="inputCandidat" value="{{ old('numero_electeur') }}" >
+                                                    </div>
 
-                    <label for="inputCandidat" class="col-sm-2 col-form-label">Date naissance</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="input" name="email" class="form-control" id="inputCandidat">
-                    </div>
+                                                    <label for="inputCandidat" class="col-sm-2 col-form-label">Date naissance</label>
+                                                    <div class="col-sm-10 mb-3">
+                                                        <input type="date" name="date_naissance" class="form-control" id="inputCandidat" value="{{ old('date_naissance') }}" required>
+                                                        @error('date_naissance')
+                                                            <div class="text-danger">{{$message }}</div>
+                                                        @enderror
+                                                    </div>
 
-                    <label for="inputCandidat" class="col-sm-2 col-form-label">Lieu naissance</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="input" name="email" class="form-control" id="inputCandidat">
-                    </div>
+                                                    <label for="inputCandidat" class="col-sm-2 col-form-label">Lieu naissance</label>
+                                                    <div class="col-sm-10 mb-3">
+                                                        <input type="input" name="lieu_naissance" class="form-control" id="inputCandidat" value="{{ old('lieu_naissance') }}">
+                                                        
+                                                    </div>
 
-                    <label for="inputUser" class="col-sm-2 col-form-label">Email</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="text" name="adresse" class="form-control" id="inputUser">
-                    </div>
-                    
-                    <label for="inputCandidat" class="col-sm-2 col-form-label">Tel</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="text" name="tel" class="form-control" id="inputCandidat">
-                    </div>
+                                                    <label for="inputUser" class="col-sm-2 col-form-label">Email</label>
+                                                    <div class="col-sm-10 mb-3">
+                                                        <input type="email" name="email" class="form-control" id="inputUser" value="{{ old('email') }}"required>
+                                                    </div>
 
-                    <label for="inputCandidat" class="col-sm-2 col-form-label">Parti</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="input" name="email" class="form-control" id="inputCandidat">
-                    </div>
+                                                    <!-- Choisir le rôle -->
+                                                    <div class="mb-3 row">
+                                                        <label for="role" class="col-sm-2 col-form-label">Rôle :</label>
+                                                        <div class="col-sm-10">
+                                                            <select id="role" name="role" class="form-control" onchange="toggleFields()">
+                                                                <option value="electeur" {{ old('role') == 'electeur' ? 'selected' : '' }}>Électeur</option>
+                                                                <option value="candidat" {{ old('role') == 'candidat' ? 'selected' : '' }}>Candidat</option>
+                                                            </select>
+                                                            @error('role')
+                                                                <div class="text-danger mt-2">{{ $message }}</div>
+                                                            @enderror
+                                                        </div>
+                                                    </div>
 
-                    <label for="inputCandidat" class="col-sm-2 col-form-label">Slogan</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="text" name="adresse" class="form-control" id="inputCandidat">
-                    </div>
-                    
-                    <label for="inputCandidat" class="col-sm-2 col-form-label">Photo</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="text" name="tel" class="form-control" id="inputCandidat">
-                    </div>
 
-                    <label for="inputCandidat" class="col-sm-2 col-form-label">Couleurs</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="text" name="adresse" class="form-control" id="inputCandidat">
-                    </div>
-                    
-                    <label for="inputCandidat" class="col-sm-2 col-form-label">URL</label>
-                    <div class="col-sm-10 mb-3">
-                        <input type="text" name="tel" class="form-control" id="inputCandidat">
-                    </div>
-                   
-                </div>
+                                                    
+
+
+                                                    <!-- Champs spécifiques au candidat -->
+                                                    <div id='candidat-fields'>
+                                            
+                                                        <label for="inputCandidat" class="col-sm-2 col-form-label">Tel</label>
+                                                        <div class="col-sm-10 mb-3">
+                                                            <input type="text" name="tel" class="form-control" id="inputCandidat" value="{{ old('tel') }}">
+                                                        </div>
+
+                                                        <label for="inputCandidat" class="col-sm-2 col-form-label">Parti</label>
+                                                        <div class="col-sm-10 mb-3">
+                                                            <input type="text" name="parti" class="form-control" id="inputCandidat" value="{{ old('parti') }}">
+                                                        </div>
+
+
+                                                        <label for="inputCandidat" class="col-sm-2 col-form-label">Slogan</label>
+                                                        <div class="col-sm-10 mb-3">
+                                                            <input type="text" name="slogan" class="form-control" id="inputCandidat" value="{{ old('slogan') }}">
+                                                        </div>
+                                                        
+                                                        <label for="inputCandidat" class="col-sm-2 col-form-label">Photo</label>
+                                                        <div class="col-sm-10 mb-3">
+                                                            <input type="file" name="photo" class="form-control" id="inputCandidat" value="{{ old('photo') }}" accept="image/*">
+                                                            @error('photo')
+                                                                <div class="text-danger">{{$message }}</div>
+                                                            @enderror
+                                                        </div>
+
+                                                        <label for="inputCandidat" class="col-sm-2 col-form-label">Couleurs</label>
+                                                        <div class="col-sm-10 mb-3">
+                                                            <input type="text" name="couleurs" class="form-control" id="inputCandidat" value="{{ old('couleurs') }}">
+                                                        </div>
+                                                        
+                                                        <label for="inputCandidat" class="col-sm-2 col-form-label">URL</label>
+                                                        <div class="col-sm-10 mb-3">
+                                                            <input type="url" name="url" class="form-control" id="inputCandidat" value="{{ old('url') }}">
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Champs spécifiques à l'électeur -->
+                                                    <div id="electeur-fields" >
+                                                            
+                                                        
+
+                                                        <label for="inputElecteur" class="col-sm-2 col-form-label">Sexe</label>
+                                                        <div class="col-sm-10 mb-3">
+                                                            <select name="sexe" class="form-control" id="inputElecteur" required>
+                                                                <option value="masculin">Masculin</option>
+                                                                <option value="féminin">Féminin</option>
+                                                            
+                                                            </select>
+                                                        </div>
+
+
+                                                        <label for="inputElecteur" class="col-sm-2 col-form-label">Adresse</label>
+                                                        <div class="col-sm-10 mb-3">
+                                                            <input type="text" name="adresse" class="form-control" id="inputElecteur" value="{{ old('adresse') }}"required>
+                                                        </div>
+
+                                                        
+                                                        <label for="inputElecteur" class="col-sm-2 col-form-label">Bureau de vote</label>
+                                                        <div class="col-sm-10 mb-3">
+                                                            <input type="input" name="bureau_vote" class="form-control" id="inputElecteur" value="{{ old('bureau_vote') }}">
+                                                            
+                                                        </div>
+
+                                                    </div>
+
+                                                </div>
                                         </div>
                                     </div> 
-                            </div> 
+                                </div> 
 
-                            <div class='text-center'>
-                                <button type="submit" class="btn btn-success">S'inscrire</button>
-                            </div>
+                                <div class='text-center'>
+                                    <button type="submit" class="btn btn-success">S'inscrire</button>
+                                </div>
                         </form>
                     </div>    
                 </main>    
             </div>
         </div>
+        <script>
+            function toggleFields() {
+                var role = document.getElementById('role').value;
+
+                if (role === 'candidat') {
+                    document.getElementById('candidat-fields').style.display = 'block';
+                    document.getElementById('electeur-fields').style.display = 'none';
+                } else {
+                    document.getElementById('candidat-fields').style.display = 'none';
+                    document.getElementById('electeur-fields').style.display = 'block';
+                }
+            }
+
+            // Activer le bon formulaire par défaut si un rôle est sélectionné
+            toggleFields();
+        </script>
+
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
         <script src="{{asset('template/contenu/js/scripts.js')}}"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.8.0/Chart.min.js" crossorigin="anonymous"></script>

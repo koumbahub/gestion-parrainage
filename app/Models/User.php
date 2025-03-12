@@ -23,10 +23,6 @@ class User extends Authenticatable
         'password'
         'role',
     ];*/
-    protected $guarded =[
-        
-    ];
-
     protected $fillable = [
         'name', 'email', 'password', 'role'
     ];
@@ -50,9 +46,14 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
+        'role' => 'string'
     ];
     
-
+    public function candidat()
+    {
+        return $this->hasOne(Candidat::class, 'numero_electeur', 'numero_electeur');
+    }
+    
 
     // public function demandes(){
     //     return $this->belongsToMany(Demande::class);

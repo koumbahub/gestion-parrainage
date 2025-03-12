@@ -37,7 +37,13 @@ class ElecteurController extends Controller
     
     public function show($id)
     {
+        //dd($id); 
         $electeur=User::find($id);
+
+        // Vérifiez si l'électeur existe
+        if (!$electeur) {
+            return redirect()->route('list.electeurs')->with('error', 'Électeur non trouvé');
+        }
         return view('electeurs/electeurshow', compact('electeur'));
     }
 
@@ -49,23 +55,21 @@ class ElecteurController extends Controller
     }
 
     public function update(Request $request, $id)
-    { 
-        $electeur=User::find($id);
-        if(isset($request->electeur_page)){
-            //Rediriger vers la page liste electeurs
-            return redirect('/electeurs/index');
-        }
-        else{
-            $electeur->numero_electeur=$request->numero_electeur;
-            $electeur->email=$request->email;
-            $electeur->telephone=$request->telephone;
-            $electeur->sexe=$request->sexe;
-            $electeur->bureau_vote=$request->bureau_vote;
-            $electeur->save();
-            //Rediriger vers la page liste electeurs
-            return redirect('/electeurs/'.$id.'/edit');
-        }
+    {
+        $electeur = User::find($id);
+        
+        // Mise à jour des informations
+        $electeur->numero_electeur = $request->numero_electeur;
+        $electeur->email = $request->email;
+        $electeur->telephone = $request->telephone;
+        $electeur->sexe = $request->sexe;
+        $electeur->bureau_vote = $request->bureau_vote;
+        $electeur->save();
+        
+        // Redirection après mise à jour
+        return redirect()->route('electeur.show', $id)->with('message', 'Electeur mis à jour avec succès');
     }
+    
 
     public function destroy($id)
     {

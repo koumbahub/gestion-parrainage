@@ -10,7 +10,7 @@ class Electeur_temporaire extends Model
     use HasFactory;
 
     protected $fillable = [
-        'numero_electeur', 'numero_cin', 'nom', 'prenom', 'date_naissance', 'lieu_naissance', 'sexe', 'bureau_vote','est_valide'
+        'numero_electeur', 'numero_cin', 'nom', 'prenom', 'date_naissance', 'lieu_naissance', 'sexe', 'bureau_vote','status'
     ];
 
 

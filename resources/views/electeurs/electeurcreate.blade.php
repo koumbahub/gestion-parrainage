@@ -1,78 +1,74 @@
 @extends('partials/master')
 @section('contenu')
-<form action="/providers/store" method="post"> 
+<form action="/electeurs/store" method="post"> 
     @csrf
-    <div class="row">
-        <div class="col-5">
-            <div class="card mb-4 mt-5">
-                <div class="card-header">
-                    <i class="fas fa-table me-1"></i>
-                    Créer un nouveau fournisseur
-                </div>
-                <div class="card-body">
-                    <div class="mb-3 row">
-                        <label for="inputUser" class="col-sm-2 col-form-label">Nom</label>
-                        <div class="col-sm-10 mb-3">
-                            <input type="input" name="nom" class="form-control" id="inputUser">
-                        </div>
+    <div>
+        
+        <div class="card mb-4 mt-5">
+            <div class="card-header">
+                <i class="fas fa-table me-1"></i>
+                Créer un nouveau électeur
+            </div>
+            <div class="card-body">
+            <div class="mb-3 row">
+                    <label for="inputUser" class="col-sm-2 col-form-label">Nom</label>
+                    <div class="col-sm-10 mb-3">
+                        <input type="input" name="nom" class="form-control" id="inputUser">
+                    </div>
 
-                        <label for="inputUser" class="col-sm-2 col-form-label">NINEA</label>
-                        <div class="col-sm-10 mb-3">
-                            <input type="text" name="ninea" class="form-control" id="inputUser">
-                            
-                        </div>
+                    <label for="inputUser" class="col-sm-2 col-form-label">Prenom</label>
+                    <div class="col-sm-10 mb-3">
+                        <input type="text" name="prenom" class="form-control" id="inputUser">
                         
-                        <label for="inputUser" class="col-sm-2 col-form-label">Email</label>
-                        <div class="col-sm-10 mb-3">
-                            <input type="input" name="email" class="form-control" id="inputUser">
-                        </div>
+                    </div>
+                    
+                    <label for="inputElecteur" class="col-sm-2 col-form-label">CIN</label>
+                    <div class="col-sm-10 mb-3">
+                        <input type="input" name="numero_cin" class="form-control" id="inputElecteur">
+                    </div>
 
-                        <label for="inputProvider" class="col-sm-2 col-form-label">Adresse</label>
-                        <div class="col-sm-10 mb-3">
-                            <input type="text" name="adresse" class="form-control" id="inputProvider">
-                        </div>
-                        
-                        <label for="inputProvider" class="col-sm-2 col-form-label">Tel</label>
-                        <div class="col-sm-10 mb-3">
-                            <input type="text" name="tel" class="form-control" id="inputProvider">
-                        </div>
+                    <label for="inputElecteur" class="col-sm-2 col-form-label">Numéro élécteur</label>
+                    <div class="col-sm-10 mb-3">
+                        <input type="input" name="numero_electeur" class="form-control" id="inputElecteur">
+                    </div>
+
+                    <label for="inputElecteur" class="col-sm-2 col-form-label">Date naissance</label>
+                    <div class="col-sm-10 mb-3">
+                        <input type="date" name="date_naissance" class="form-control" id="inputElecteur">
+                    </div>
+
+                    <label for="inputElecteur" class="col-sm-2 col-form-label">Lieu naissance</label>
+                    <div class="col-sm-10 mb-3">
+                        <input type="input" name="lieu_naissance" class="form-control" id="inputElecteur">
+                    </div>
+
+                    <label for="inputUser" class="col-sm-2 col-form-label">Email</label>
+                    <div class="col-sm-10 mb-3">
+                        <input type="email" name="email" class="form-control" id="inputUser">
+                    </div>
+                    
+                    <label for="inputElecteur" class="col-sm-2 col-form-label">Sexe</label>
+                    <div class="col-sm-10 mb-3">
+                        <select name="sexe" class="form-control" id="inputElecteur">
+                            <option value="masculin">Masculin</option>
+                            <option value="feminin">Féminin</option>
+                        </select>
+                    </div>
+
+
+                    <label for="inputElecteur" class="col-sm-2 col-form-label">Bureau de vote</label>
+                    <div class="col-sm-10 mb-3">
+                        <input type="input" name="bureau_vote" class="form-control" id="inputElecteur">
+                    </div>
+
+                    <label for="inputElecteur" class="col-sm-2 col-form-label">Adresse</label>
+                    <div class="col-sm-10 mb-3">
+                        <input type="text" name="adresse" class="form-control" id="inputElecteur">
                     </div>
                 </div>
-            </div> 
-        </div>
-
-        <div class="col-7">
-            <ol class="breadcrumb mb-5">
-            </ol>
-            <div class="card mb-4">
-                <div class="card-header">
-                    <i class="fas fa-table me-1"></i>
-                    Listes des services
-                </div>
-                <div class="card-body">
-                    <table id="datatablesSimple">
-                        <thead>
-                            <tr>
-                                <th>Selection</th>   
-                                <th>Nom</th>
-                        
-                            </tr>
-                        </thead>
-
-                        <tbody>
-                            
-                            @foreach ($services as $service)
-                            <tr>
-                                <td><input type="checkbox" name='services[]' value='{{$service->id}}' ></td>
-                                <td>{{$service->nom}}</td>
-                                
-                            </tr>        
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
             </div>
-        </div>
+        </div> 
+        
     </div> 
 
     <div class='text-center'>

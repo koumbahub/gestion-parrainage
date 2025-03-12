@@ -28,7 +28,7 @@
                         <th>Numéro électeur</th>
                         <th>Date naissance</th>
                         <th>Lieu naissance</th>
-                        <th>Email/th>
+                        <th>Email</th>
                         <th>Tel</th>
                         <th>Parti</th>
                         <th>Slogan</th>
@@ -44,7 +44,7 @@
                     @foreach ($candidats as $candidat)
                     <tr>
                         <td>{{$candidat->name}}</td>
-                        <td>{{$candidat->name}}</td>
+                        <td>{{$candidat->prenom}}</td>
                         <td>{{$candidat->numero_cin}}</td>
                         <td>{{$candidat->numero_electeur}}</td>
                         <td>{{$candidat->date_naissance}}</td>
@@ -86,7 +86,6 @@
                                 </svg>
                             </a>
 
-                            </a>
 
                             <!-- Modal -->
                             <div class="modal fade" id="exampleModal{{$candidat->id}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -97,7 +96,7 @@
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body">
-                                        Voulez vous vraiment supprimer cet utilisateur {{$candidat->name}}
+                                        Voulez vous vraiment supprimer cet utilisateur {{$candidat->name}} {{$candidat->prenom}}
                                     </div>
                                     <form action="/candidats/{{$candidat->id}}/destroy" method='post'>
                                         @csrf
@@ -119,7 +118,7 @@
                                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                                     </div>
                                     <div class="modal-body">
-                                        Voulez vous vraiment reinitialliser le mot de passe de l'utilisateur {{$candidat->name}}
+                                        Voulez vous vraiment reinitialliser le mot de passe de l'utilisateur {{$candidat->name}} {{$candidat->prenom}}
                                     </div>
                                     <form action="/candidats/{{$candidat->id}}/reset" method='post'>
                                         @csrf

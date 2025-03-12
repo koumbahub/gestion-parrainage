@@ -6,7 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Gestion des agréments de la DSI</title>
+        <title>GESTION DES PARRAINAGES DE CANDIDATURE D’ELECTIONS PRESIDENTIELLES POUR LE SENEGAL </title>
         <link href="https://cdn.jsdelivr.net/npm/simple-datatables@7.1.2/dist/style.min.css" rel="stylesheet" />
         <link href="{{asset('template/contenu/css/styles.css')}}" rel="stylesheet" />
         <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
@@ -15,7 +15,7 @@
         <nav class="sb-topnav navbar navbar-expand navbar-dark">
             <!-- Navbar Brand-->
             <a class="navbar-brand ps-3" href="/">
-                <img src="{{asset('logo_white.png')}}" alt="" width="120px">
+                <img src="{{asset('LOGO-FINAL.jpg')}}" alt="" width="80px">
             </a>
             <!-- Sidebar Toggle-->
             <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
@@ -25,8 +25,15 @@
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
                         <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                            <li><a class="dropdown-item" href="#!">{{Auth::user()->name}}</a></li>
-                            <li><a class="dropdown-item" href="#!">{{Auth::user()->role}}</a></li>
+                          
+                            @if(Auth::check())
+                                <li><a class="dropdown-item" href="#!">{{ Auth::user()->name }}</a></li>
+                                <li><a class="dropdown-item" href="#!">{{ Auth::user()->prenom }}</a></li>
+                                <li><a class="dropdown-item" href="#!">{{ Auth::user()->role }}</a></li>
+                            @else
+                                <li><a class="dropdown-item" href="#!">Utilisateur non connecté</a></li>
+                            @endif
+
                             <li><hr class="dropdown-divider" /></li>
                             <li>
                                 <!-- <a href="{{route('logout')}}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Se Deconnecter</a> -->
@@ -51,7 +58,8 @@
                                 </svg></div>
                                 Accueil
                             </a>
-                            @if (Auth::user()->role=='admin')
+                            @if (Auth::check() && Auth::user()->role == 'admin')
+
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
                                 <div class="sb-nav-link-icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-people-fill" viewBox="0 0 16 16">
@@ -68,20 +76,21 @@
                                 </nav>
                             </div>
                             @endif
-                            @if (Auth::user()->role=='admin' || Auth::user()->role == 'agent')
+                            @if (Auth::check() && (Auth::user()->role == 'admin' || Auth::user()->role == 'agent'))
+
                             <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
                                 <div class="sb-nav-link-icon"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-person-lines-fill" viewBox="0 0 16 16">
                                     <path d="M6 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5 6s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zM11 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1h-4a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 0 0 1h4a.5.5 0 0 0 0-1zm2 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h2a.5.5 0 0 0 0-1z"/>
                                     </svg>
                                 </div>
 
-                                Fournisseurs
+                                Candidats
                                 <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                             </a>
                             <div class="collapse" id="collapsePages" aria-labelledby="headingTwo" data-bs-parent="#sidenavAccordion">
                                 <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionPages">
                                     
-                                    <a class="nav-link" href="{{route('list.providers')}}">Lister fournisseurs</a>
+                                    <a class="nav-link" href="{{route('list.candidats')}}">Lister candidats</a>
                                    
                                     
                                    
@@ -99,8 +108,9 @@
                             </a>
                             <div class="collapse" id="collapsePage" aria-labelledby="headingTwo" data-bs-parent="#sidenavAccordion">
                                 <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionPages">
-                                    @if (Auth::user()->role=='fournisseur')
-                                    <a class="nav-link" href="{{route('provider.show', Auth::user()->id)}}">Soumettre demande</a>
+                                @if (Auth::check() && Auth::user()->role == 'candidat')
+
+                                    <a class="nav-link" href="{{route('candidat.show', Auth::user()->id)}}">Soumettre demande</a>
                                     @endif
                                     <a class="nav-link" href="{{route('demandes.index')}}">Liste des demandes</a>
                                     
@@ -108,20 +118,17 @@
                                 
                                 </nav>
                             </div>
-                            <a class="nav-link" href="/agrements/index">
+                            <a class="nav-link" href="/parrainages/index">
                                 <div class="sb-nav-link-icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope-check-fill" viewBox="0 0 16 16">
                                     <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.026A2 2 0 0 0 2 14h6.256A4.5 4.5 0 0 1 8 12.5a4.49 4.49 0 0 1 1.606-3.446l-.367-.225L8 9.586zM16 4.697v4.974A4.5 4.5 0 0 0 12.5 8a4.5 4.5 0 0 0-1.965.45l-.338-.207z"/>
                                     <path d="M16 12.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0m-1.993-1.679a.5.5 0 0 0-.686.172l-1.17 1.95-.547-.547a.5.5 0 0 0-.708.708l.774.773a.75.75 0 0 0 1.174-.144l1.335-2.226a.5.5 0 0 0-.172-.686"/>
                                     </svg>
                                 </div>
-                                Agréments
+                                Parrainages
                             </a>
                             
-                            <a class="nav-link" href="/services/index">
-                                <div class="sb-nav-link-icon"><i class="fas fa-table"></i></div>
-                                Services
-                            </a>
+    
                 
                         </div>
                     </div>
@@ -136,7 +143,7 @@
                 <footer class="py-4 bg-light mt-auto">
                     <div class="container-fluid px-4">
                         <div class="d-flex align-items-center justify-content-between small">
-                            <div class="text-muted">© 2024-Direction Générale des Elections.</div>
+                            <div class="text-muted">© 2025-Direction Générale des Elections.</div>
                         </div>
                     </div>
                 </footer>

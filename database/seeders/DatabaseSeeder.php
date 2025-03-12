@@ -1,10 +1,10 @@
 <?php
 
 namespace Database\Seeders;
-use DB;
 
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,7 +20,7 @@ class DatabaseSeeder extends Seeder
         //     'email' => 'test@example.com',
         // ]);
         DB::table('users')->insert([
-            'name'=>'Koumba DIALLO'
+            'name'=>'Koumba DIALLO',
             'password'=>bcrypt("123mdp"),
             'email'=>"koumbadiallo564@gmail.com",
             'role'=>"admin"

@@ -8,6 +8,14 @@ use Auth;
 
 class PeriodeController extends Controller
 {
+
+    public function __construct()
+    {
+        // Restrict access to admin only
+        $this->middleware('role:admin');
+    }
+
+    
     public function index()
     {
         $periodes = Periode::all();

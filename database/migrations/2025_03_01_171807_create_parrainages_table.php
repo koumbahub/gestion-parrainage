@@ -18,6 +18,13 @@ return new class extends Migration
             $table->date('date_parrainage');
             $table->string('code_validation');
             $table->unsignedBigInteger('periode_id');
+
+            $table->foreign('electeur_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('candidat_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('periode_id')->references('id')->on('periodes')->onDelete('cascade');
+
+
+
             $table->timestamps();
         });
     }

@@ -25,6 +25,8 @@ return new class extends Migration
             $table->string('photo')->nullable();
             $table->string('couleurs')->nullable();
             $table->string('url')->nullable();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+
             $table->timestamps();
         });
     }

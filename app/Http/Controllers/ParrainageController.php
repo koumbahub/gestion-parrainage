@@ -1,12 +1,12 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use Illuminate\Http\Request;
 use App\Models\Parrainage;
 use App\Models\Electeur;
 use App\Models\Candidat;
 use App\Models\User;
-use Illuminate\Http\Request;
+
 use Auth;
 
 class ParrainageController extends Controller
@@ -31,7 +31,7 @@ class ParrainageController extends Controller
     {
         $request->validate([
             'electeur_id' => 'required|exists:users,id',
-            'candidat_id' => 'required|exists:candidats,id',
+            'candidat_id' => 'required|exists:users,id',
             'code_validation' => 'required|unique:parrainages',
             
         ]);
@@ -44,6 +44,7 @@ class ParrainageController extends Controller
         Parrainage::create([
             'electeur_id' => $request->electeur_id,
             'candidat_id' => $request->candidat_id,
+            'code_validation' =>$request->code_validation
     
         ]);
 
@@ -64,7 +65,32 @@ class ParrainageController extends Controller
     
     public function update(Request $request, Parrainage $parrainage)
     {
+
+            // Validation des données
+            $request->validate([
+                'electeur_id' => 'required|exists:users,id',
+                'candidat_id' => 'required|exists:users,id',
+                'code_validation' => 'required|unique:parrainages,code_validation,' . $parrainage->id,
+            ]);
         
+            // Vérifier si l'électeur a déjà parrainé un candidat (sauf si c'est le même parrainage)
+            if (Parrainage::where('electeur_id', $request->electeur_id)
+                ->where('id', '!=', $parrainage->id)
+                ->exists()) {
+                return back()->withErrors(['error' => 'Cet électeur a déjà parrainé un candidat.']);
+            }
+        
+            // Mise à jour des informations du parrainage
+            $parrainage->update([
+                'electeur_id' => $request->electeur_id,
+                'candidat_id' => $request->candidat_id,
+                'code_validation' => $request->code_validation,
+                'date_parrainage' => now(),
+            ]);
+        
+            // Redirection avec message de succès
+            return redirect()->route('/parrainages/index')->with('success', 'Parrainage mis à jour avec succès.');
+         
     }
 
 
@@ -73,6 +99,6 @@ class ParrainageController extends Controller
 
         $parrainage->delete(); 
         //Rediriger vers la page liste parrainages
-        return redirect('/parrainages/index');
+        return redirect('/parrainages/index')->with('success','Parrainage supprimé avec succès.');
     }
 }
