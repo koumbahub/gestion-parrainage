@@ -12,14 +12,14 @@
             @csrf
             @method('put')
             <div class="mb-3 row">
-                <label for="inputperiode" class="col-sm-2 col-form-label">Date début</label>
+                <label for="inputDate" class="col-sm-2 col-form-label">Date début</label>
                 <div class="col-sm-10 mb-3">
-                <input type="input" name="date_debut" class="form-control" id="inputperiode" value="{{$periode->date_debut}}">
+                <input type="input" name="date_debut" class="form-control" id="inputDate" value="{{$periode->date_debut}}">
                 </div>
 
-                <label for="inputPeriode" class="col-sm-2 col-form-label">Date fin</label>
+                <label for="inputDate" class="col-sm-2 col-form-label">Date fin</label>
                 <div class="col-sm-10 mb-3">
-                <input type="input" name="date_fin" class="form-control" id="inputperiode" value="{{$periode->date_fin}}">
+                <input type="input" name="date_fin" class="form-control" id="inputDate" value="{{$periode->date_fin}}">
                 </div>
             </div>
 

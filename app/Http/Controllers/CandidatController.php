@@ -37,7 +37,7 @@ public function store(Request $request)
             'name' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'numero_electeur' => 'required|string|size:15',
-            'cin' => 'required|string|size:15',
+            'numero_cin' => 'required|string|size:15',
 
             'date_naissance' => 'required|date|max:255',
             'lieu_naissance' => 'required|string|max:255',
@@ -57,7 +57,7 @@ public function store(Request $request)
         $user->name = $request->name;
         $user->prenom = $request->prenom;
         $user->role = 'candidat';
-        $user->cin = str_replace(' ', '', $request->cin);
+        $user->numero_cin = str_replace(' ', '', $request->numero_cin);
         $user->numero_electeur = str_replace(' ', '', $request->numero_electeur);
 
         $user->date_naissance = $request->date_naissance;
@@ -115,7 +115,7 @@ public function store(Request $request)
             'name' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
             'numero_electeur' => 'required|string|size:15',
-            'cin' => 'required|string|size:15',
+            'numero_cin' => 'required|string|size:15',
 
             'date_naissance' => 'required|date|max:255',
             'lieu_naissance' => 'required|string|max:255',
@@ -136,7 +136,7 @@ public function store(Request $request)
         $candidat->name = $request->name;
         $candidat->prenom = $request->prenom;
         $candidat->numero_electeur = $request->numero_electeur;
-        $candidat->cin = $request->cin;
+        $candidat->numero_cin = $request->numero_cin;
 
         $candidat->date_naissance = $request->date_naissance;
         $candidat->lieu_naissance = $request->lieu_naissance;

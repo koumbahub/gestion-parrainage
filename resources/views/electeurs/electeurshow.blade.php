@@ -36,6 +36,6 @@
                     </blockquote>
                 </div>
         </div>
-
+    @endif
 </div>
 @endsection

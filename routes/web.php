@@ -55,9 +55,10 @@ Route::get('/', function () {
     Route::get('/periodes/index', [PeriodeController::class, 'index']);  //Lister les periodes 
     Route::get('/periodes/create', [PeriodeController::class, 'create']);   //Ajouter un nouveau periode   
     Route::post('/periodes/store', [PeriodeController::class, 'store']);  //Enregistrer periode
-    Route::get('/periodes/{periode}/edit', [PeriodeController::class, 'edit']);   //Editer un periode
+    //Route::get('/periodes/{periode}/edit', [PeriodeController::class, 'edit']);   //Editer un periode
     Route::put('/periodes/{periode}/update', [PeriodeController::class, 'update']);  //Mettre à jour un periode
-    Route::delete('/periodes/{periode}/destroy', [PeriodeController::class, 'destroy']); //Supprimer un periode
+    //Route::delete('/periodes/{periode}/destroy', [PeriodeController::class, 'destroy']); //Supprimer un periode
+    
     
     
     Route::get('/users/index', [UserController::class, 'index']); //Lister les utilisateurs 
@@ -91,11 +92,16 @@ Route::get('/', function () {
     Route::get('/electeurs/index', [ElecteurController::class, 'index']) ->name('list.electeurs');  //Lister les electeurs 
     Route::get('/electeurs/create', [ElecteurController::class, 'create']);    //Ajouter un nouveau electeur
     Route::post('/electeurs/store', [ElecteurController::class, 'store']);  //Enregistrer electeur
-    Route::get('/electeurs/{electeur}/edit', [ElecteurController::class, 'edit']) ->name('electeur.edit');    //Editer un electeur
+    //Route::get('/electeurs/{electeur}/edit', [ElecteurController::class, 'edit']) ->name('electeur.edit');    //Editer un electeur
+    Route::get('/electeurs/{id}/edit', [ElecteurController::class, 'edit'])->name('electeurs.edit');
     Route::put('/electeurs/{electeur}/update', [ElecteurController::class, 'update']);  //Mettre à jour un electeur
-    Route::delete('/electeur/{electeur}/destroy', [ElecteurController::class, 'destroy']);//Supprimer un electeur
+    //Route::delete('/electeur/{electeur}/destroy', [ElecteurController::class, 'destroy']);//Supprimer un electeur
+    Route::delete('/electeurs/{id}/destroy', [ElecteurController::class, 'destroy'])->name('electeurs.destroy');
+    Route::delete('/electeurs/{id}/destroy', [ElecteurController::class, 'destroy'])->name('electeurs.destroy');
     Route::put('/electeurs/{electeur}/reset', [ElecteurController::class, 'reset']);//Reinitialliser mot de passe
     Route::get('/electeurs/{electeur}/show', [ElecteurController::class, 'show']) ->name('electeur.show'); //Visualiser un electeur
+
+   
 
 
 

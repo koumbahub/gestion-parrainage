@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('numero_electeur');
             $table->date('date_naissance');
             $table->string('lieu_naissance');
-            $table->enum('sexe',['M','F']);
+            $table->enum('sexe',['masculin','feminin']);
             $table->string('adresse');
             $table->string('bureau_vote');
             $table->string('status')->default('en_attente');
