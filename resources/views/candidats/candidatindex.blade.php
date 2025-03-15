@@ -50,7 +50,7 @@
                         <td>{{$candidat->date_naissance}}</td>
                         <td>{{$candidat->lieu_naissance}}</td>
                         <td>{{$candidat->email}}</td>
-                        <td>{{$candidat->tel}}</td>
+                        <td>{{$candidat->telephone}}</td>
                         <td>{{$candidat->parti}}</td>
                         <td>{{$candidat->slogan}}</td>
                         <td>{{$candidat->photo}}</td>

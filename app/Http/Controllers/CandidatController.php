@@ -7,7 +7,14 @@ use Illuminate\Http\Request;
 
 use Illuminate\Support\Facades\Log;
 use App\Models\User;
-use Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\CandidatNewCodeMail;
+use Illuminate\Support\Str;
+
+
+
 
 
 class CandidatController extends Controller
@@ -28,21 +35,19 @@ class CandidatController extends Controller
 
 public function store(Request $request)
 {
-
-    
    
     //dd($request->all()); // Vérifie si les données sont envoyées
-    try {
+    {
         $request->validate([
             'name' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
-            'numero_electeur' => 'required|string|size:15',
-            'numero_cin' => 'required|string|size:15',
+            'numero_electeur' => 'required|string|max:20',
+            'numero_cin' => 'required|string|max:20',
 
             'date_naissance' => 'required|date|max:255',
             'lieu_naissance' => 'required|string|max:255',
 
-            'email' => 'required|email|max:255|unique:users,email',
+            'email' => 'required|email|max:255|unique:users,email', // Vérification d'unicité de l'email
             'telephone' => 'nullable|string|max:255',
             'parti' => 'required|string|max:255',
             'slogan' => 'nullable|string|max:255',
@@ -51,8 +56,14 @@ public function store(Request $request)
             'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
+        // Gestion de l'upload de l'image
+        $photoPath = null;
+        if ($request->hasFile('photo')) {
+        $photoPath = $request->file('photo')->store('photos_candidats', 'public');
+        }
         
-
+        
+        // Création d'un nouveau candidat
         $user = new User;
         $user->name = $request->name;
         $user->prenom = $request->prenom;
@@ -69,23 +80,14 @@ public function store(Request $request)
         $user->slogan = $request->slogan;
         $user->couleurs = $request->couleurs;
         $user->url = $request->url;
+        $user->photo = $photoPath;
         $user->password = bcrypt('123mdp');
-
-        if ($request->hasFile('photo')) {
-            $photo = $request->file('photo');
-            $photoPath = $photo->storeAs('photos', 'public');
-            $user->photo = $photoPath;
-        }
-        //dd($user); // Vérifie si l'objet $user contient bien les données avant d'être sauvegardé.
-        
+      
         $user->save();
 
         
 
-        return back()->with('message', 'Candidat enregistré avec succès');
-    } catch (\Exception $e) {
-        Log::error("Erreur lors de la création du candidat : " . $e->getMessage());
-        return back()->with('error', 'Une erreur est survenue lors de l\'enregistrement');
+        return redirect()->route('candidats.index')->with('success', 'Candidat créé avec succès !');
     }
 
 }
@@ -108,18 +110,16 @@ public function store(Request $request)
 
     public function update(Request $request, $id)
     {
-        $candidat = User::find0Fail($id);
+        $candidat = User::findOrFail($id);
     
         // Validation des données, y compris la photo
         $request->validate([
             'name' => 'required|string|max:255',
             'prenom' => 'required|string|max:255',
-            'numero_electeur' => 'required|string|size:15',
-            'numero_cin' => 'required|string|size:15',
-
+            'numero_electeur' => 'required|string|max:15',
+            'numero_cin' => 'required|string|max:15',
             'date_naissance' => 'required|date|max:255',
             'lieu_naissance' => 'required|string|max:255',
-
             'email' => 'required|email|max:255|unique:users,email,' . $candidat->id,
             'telephone' => 'nullable|string|max:255',
             'parti' => 'required|string|max:255',
@@ -130,36 +130,43 @@ public function store(Request $request)
             
         ]);
 
-       
-    
-        // Mise à jour des informations de l'utilisateur
-        $candidat->name = $request->name;
-        $candidat->prenom = $request->prenom;
-        $candidat->numero_electeur = $request->numero_electeur;
-        $candidat->numero_cin = $request->numero_cin;
+        // Récupération du candidat existant
+        $candidat = User::findOrFail($id);
 
-        $candidat->date_naissance = $request->date_naissance;
-        $candidat->lieu_naissance = $request->lieu_naissance;
+        // Initialisation de la variable $photoPath à null
+        $photoPath = $candidat->photo;
 
-        $candidat->email = $request->email;
-        $candidat->telephone = $request->telephone;
-        $candidat->parti = $request->parti;
-        $candidat->slogan = $request->slogan;
-        $candidat->couleurs = $request->couleurs;
-        $candidat->url = $request->url;
-    
-        // Si une photo est téléchargée, on la stocke
+        // Gestion de l'upload de la photo
         if ($request->hasFile('photo')) {
-            $photo = $request->file('photo');
-            $photoPath = $photo->storeAs('photos'); // Sauvegarde dans le dossier 'photos'
-            $candidat->photo = $photoPath;  // Met à jour le chemin du fichier dans la base de données
+            // Supprimer l'ancienne photo si elle existe
+            if ($candidat->photo) {
+                Storage::disk('public')->delete($candidat->photo);
+            }
+            
+            // Enregistrer la nouvelle photo
+            $photoPath = $request->file('photo')->store('photos_candidats', 'public');
         }
-    
+       
+        // Mise à jour des données du candidat
+        $candidat->name = $request->input('name');
+        $candidat->prenom = $request->input('prenom');
+        $candidat->numero_cin = $request->input('numero_cin');
+        $candidat->numero_electeur = $request->input('numero_electeur');
+        $candidat->date_naissance = $request->input('date_naissance');
+        $candidat->lieu_naissance = $request->input('lieu_naissance');
+        $candidat->email = $request->input('email');
+        $candidat->telephone = $request->input('telephone');
+        $candidat->parti = $request->input('parti');
+        $candidat->slogan = $request->input('slogan');
+        $candidat->couleurs = $request->input('couleurs');
+        $candidat->url = $request->input('url');
+        $candidat->photo = $photoPath;    
         // Enregistrement des modifications
         $candidat->save();
-    
+        
         // Rediriger vers la page de modification avec un message de succès
-        return redirect('/candidats/' . $id . '/edit')->with('message', 'Candidat mis à jour avec succès');
+        return redirect()->route('candidats.index', $candidat->id)->with('success', 'Candidat mis à jour avec succès.');
+
     }
     
 
@@ -170,4 +177,27 @@ public function store(Request $request)
         //Rediriger vers la page liste candidats
         return redirect('/candidats/index')->with('message', 'Candidat supprimé avec succès');
     }
+
+
+    public function generateNewCode($id)
+    {
+        // Trouver le candidat par ID
+        $candidat = User::findOrFail($id);
+    
+        // Générer un nouveau code d'authentification
+        $newCode = Str::random(10); // Code aléatoire de 10 caractères
+    
+        // Mettre à jour l'utilisateur avec le nouveau code
+        $candidat->password = bcrypt($newCode); // Chiffrer le nouveau mot de passe
+        $candidat->save();
+    
+        // Envoyer un email au candidat avec le nouveau code
+        Mail::to($candidat->email)->send(new CandidatNewCodeMail($candidat, $newCode));
+    
+        // Rediriger avec un message de succès
+        return view('candidat.show', compact('candidat'))->with('success', 'Nouveau code généré et envoyé par email.');
+
+    }
+    
+    
 }

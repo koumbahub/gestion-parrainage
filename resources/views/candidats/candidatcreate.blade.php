@@ -1,6 +1,18 @@
 @extends('partials/master')
+@if ($errors->any())
+    <div class="alert alert-danger">
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    </div>
+@endif
+
 @section('contenu')
-<form action="/candidats/store" method="post"> 
+ 
+<form action="/candidats/store" method="post" enctype="multipart/form-data"> 
+
     @csrf
     <div>
         
@@ -13,8 +25,8 @@
                 <div class="mb-3 row">
                     <label for="inputUser" class="col-sm-2 col-form-label">Nom</label>
                     <div class="col-sm-10 mb-3">
-                        <input type="text" name="name" class="form-control" id="inputUser" value="{{ old('nom') }}" required>
-                        @error('nom')
+                        <input type="text" name="name" class="form-control" id="inputUser" value="{{ old('name') }}" required>
+                        @error('name')
                             <div class="text-danger">{{ $message }}</div>
                         @enderror
                     </div>
@@ -59,7 +71,7 @@
                     
                     <label for="inputCandidat" class="col-sm-2 col-form-label">Tel</label>
                     <div class="col-sm-10 mb-3">
-                        <input type="text" name="tel" class="form-control" id="inputCandidat" value="{{ old('tel') }}">
+                        <input type="text" name="telephone" class="form-control" id="inputCandidat" value="{{ old('telephone') }}">
                     </div>
 
                     <label for="inputCandidat" class="col-sm-2 col-form-label">Parti</label>

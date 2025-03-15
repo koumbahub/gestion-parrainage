@@ -134,7 +134,7 @@
                                             
                                                         <label for="inputCandidat" class="col-sm-2 col-form-label">Tel</label>
                                                         <div class="col-sm-10 mb-3">
-                                                            <input type="text" name="tel" class="form-control" id="inputCandidat" value="{{ old('tel') }}">
+                                                            <input type="text" name="telephone" class="form-control" id="inputCandidat" value="{{ old('telephone') }}">
                                                         </div>
 
                                                         <label for="inputCandidat" class="col-sm-2 col-form-label">Parti</label>

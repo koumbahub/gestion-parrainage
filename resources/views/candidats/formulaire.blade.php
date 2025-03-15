@@ -9,12 +9,12 @@
                     <i class="fas fa-table me-1"></i>
                     Créer un nouveau candidat
                 </div>
-                <div class="card-body">
+                <div class="card-body">  
                     <div class="mb-3 row">
                         <label for="inputUser" class="col-sm-2 col-form-label">Nom</label>
                         <div class="col-sm-10 mb-3">
-                            <input type="text" name="name" class="form-control" id="inputUser" value="{{ old('nom') }}" required>
-                            @error('nom')
+                            <input type="text" name="name" class="form-control" id="inputUser" value="{{ old('name') }}" required>
+                            @error('name')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror
                         </div>
@@ -59,7 +59,7 @@
                         
                         <label for="inputCandidat" class="col-sm-2 col-form-label">Tel</label>
                         <div class="col-sm-10 mb-3">
-                            <input type="text" name="tel" class="form-control" id="inputCandidat" value="{{ old('tel') }}">
+                            <input type="text" name="telephone" class="form-control" id="inputCandidat" value="{{ old('telephone') }}">
                         </div>
 
                         <label for="inputCandidat" class="col-sm-2 col-form-label">Parti</label>

@@ -48,9 +48,6 @@ Route::get('/', function () {
         return view('home');//,compact('nombredecandidats','nombrededemandes','nombreparrainagesaccordes','nombreparrainagesrejetes'));
     });
 
-    //Créer les routes 
-    Route::resource('demandes', DemandeController::class);
-
    
     Route::get('/periodes/index', [PeriodeController::class, 'index']);  //Lister les periodes 
     Route::get('/periodes/create', [PeriodeController::class, 'create']);   //Ajouter un nouveau periode   
@@ -69,16 +66,19 @@ Route::get('/', function () {
     Route::delete('/users/{user}/destroy', [UserController::class, 'destroy']);   //Supprimer un utilisateur
     Route::put('/users/{user}/reset', [UserController::class, 'reset']);   //Reinitialliser mot de passe
     
-    
-    Route::get('/candidats/index', [CandidatController::class, 'index']); //Lister les candidats 
+    Route::get('/candidats/index', [CandidatController::class, 'index'])->name('candidats.index'); 
     Route::get('/candidats/create', [CandidatController::class, 'create']);    //Ajouter un nouveau candida
     Route::post('/candidats/store', [CandidatController::class, 'store']);   //Enregistrer candidat
     Route::get('/candidats/{candidat}/edit', [CandidatController::class, 'edit']) ->name('candidat.edit');  //Editer un candidat
-    Route::put('/candidats/{candidat}/update', [CandidatController::class, 'update']);  //Mettre à jour un candidat
+    Route::put('/candidats/{candidat}/update', [CandidatController::class, 'update'])->name('candidat.update'); //Mettre à jour un candidat
     Route::delete('/candidats/{candidat}/destroy', [CandidatController::class, 'destroy']); //Supprimer un candidat
     Route::put('/candidats/{candidat}/reset', [CandidatController::class, 'reset']);   //Reinitialliser mot de passe
     Route::get('/candidats/{candidat}/show', [CandidatController::class, 'show']) ->name('candidat.show');   //Visualiser un candidat
+    Route::post('/candidats/{id}/generate-code', [CandidatController::class, 'generateNewCode'])->name('candidats.generateCode');
 
+
+
+    
     
     Route::get('/parrainages/index', [ParrainageController::class, 'index']);//Lister les parrainages 
     Route::get('/parrainages/create', [parrainageController::class, 'create']);  //Ajouter un nouveau parrainage
@@ -92,10 +92,8 @@ Route::get('/', function () {
     Route::get('/electeurs/index', [ElecteurController::class, 'index']) ->name('list.electeurs');  //Lister les electeurs 
     Route::get('/electeurs/create', [ElecteurController::class, 'create']);    //Ajouter un nouveau electeur
     Route::post('/electeurs/store', [ElecteurController::class, 'store']);  //Enregistrer electeur
-    //Route::get('/electeurs/{electeur}/edit', [ElecteurController::class, 'edit']) ->name('electeur.edit');    //Editer un electeur
     Route::get('/electeurs/{id}/edit', [ElecteurController::class, 'edit'])->name('electeurs.edit');
     Route::put('/electeurs/{electeur}/update', [ElecteurController::class, 'update']);  //Mettre à jour un electeur
-    //Route::delete('/electeur/{electeur}/destroy', [ElecteurController::class, 'destroy']);//Supprimer un electeur
     Route::delete('/electeurs/{id}/destroy', [ElecteurController::class, 'destroy'])->name('electeurs.destroy');
     Route::delete('/electeurs/{id}/destroy', [ElecteurController::class, 'destroy'])->name('electeurs.destroy');
     Route::put('/electeurs/{electeur}/reset', [ElecteurController::class, 'reset']);//Reinitialliser mot de passe
@@ -105,16 +103,6 @@ Route::get('/', function () {
 
 
 
-    /**use App\Http\Controllers\ElecteurTemporaireController;
-    use App\Http\Controllers\ElecteurController;
-
-    Route::get('/electeurs-temp', [ElecteurTemporaireController::class, 'index'])->name('electeurs_temp.index');
-    Route::post('/electeurs-temp', [ElecteurTemporaireController::class, 'store'])->name('electeurs_temp.store');
-    Route::post('/electeurs-temp/{id}/valider', [ElecteurTemporaireController::class, 'valider'])->name('electeurs_temp.valider');
-
-    Route::get('/electeurs', [ElecteurController::class, 'index'])->name('electeurs.index');
-    Route::delete('/electeurs/{id}', [ElecteurController::class, 'destroy'])->name('electeurs.destroy');
-    */
 
 
 //});
