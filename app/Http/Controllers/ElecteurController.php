@@ -50,7 +50,8 @@ class ElecteurController extends Controller
         $user->password = bcrypt('123mdp');  // Mot de passe par défaut
         $user->save();
 
-        return back()->with('message', 'Électeur enregistré avec succès.');
+        return redirect()->route('list.electeurs')->with('success', 'Électeur créé avec succès.');
+
     }
     
     public function show($id)
